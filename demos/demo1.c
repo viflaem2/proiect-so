@@ -9,29 +9,28 @@
 #include "monitor.h"
 #define NR_PROCESE 8
 
-void merge(int *src, int *dst, int left, int mid, int right) {
-    int i = left, j = mid, k = left;
-    while (i < mid && j < right){
-        if (src[i] <= src[j])
-            dst[k++] = src[i++];
+void merge(int *src,int *dst,int left,int mid,int right){
+    int i=left,j=mid,k=left;
+    while(i<mid&&j<right){
+        if(src[i]<=src[j])
+            dst[k++]=src[i++];
         else
-            dst[k++] = src[j++];
+            dst[k++]=src[j++];
     }
-    while (i < mid)
-        dst[k++] = src[i++];
-
-    while (j < right)
-        dst[k++] = src[j++];
+    while(i<mid)
+        dst[k++]=src[i++];
+    while(j<right)
+        dst[k++]=src[j++];
 }
 
 int main(int argc,char *argv[]){
-if(argc < 2){
+if(argc<2){
     printf("Trebuie introdus cel putin un numar.\n");
     return 1;
 }
 int n=argc-1;
 int *a=mmap(NULL,(n+2)*sizeof(int),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);
-if(a == MAP_FAILED){
+if(a==MAP_FAILED){
     printf("Eroare la alocarea vectorului.\n");
     return 1;
 }
